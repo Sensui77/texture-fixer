@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texture-fixer"
+version = "0.2.0"
+description = "Prepara texturas ilustradas geradas por IA para uso em jogos (sem redes neurais)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "opencv-python>=4.6",
+    "Pillow>=9.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+texture-fixer = "texture_fixer.cli:main"
+
+[tool.setuptools]
+packages = ["texture_fixer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
